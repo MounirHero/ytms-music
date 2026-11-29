@@ -1,27 +1,11 @@
-# YTMS Music Test
+# YTMS Music
 
-A tiny probe to find out whether a homebrew app can use the PS5's **system music service**
-(the one that gives Spotify background playback and the control-center music card) on firmware 5.00+.
+The page that keeps YouTube Music playing in the background on the PS5, for [YTMS](https://github.com/MounirHero/YTMS).
 
-It is **not** a music player. It registers as a music app, loads a test page, and shows on screen
-what the system allows. Nothing is installed permanently; delete it when you're done.
+On firmware 5.00 and newer the console has a system music service that plays music while you're on the Home screen
+or in a game, with the music card in the control center. When you press **Play in the background** in YTMS's YouTube
+Music player, YTMS hands the song, the position and the queue to a small companion app (YTMB00000, installed by YTMS
+itself) and closes. The music service then loads this page, which carries on from there with YouTube's own
+embeddable player.
 
-## You need
-- A jailbroken PS5 on **firmware 5.00 or newer** (the mechanism does not exist before 5.00).
-- Any ELF loader / homebrew loader that mounts an app folder (e.g. ShadowMountPlus).
-- Internet on the console (the test page is loaded from the web).
-
-## Try it
-1. Copy the `YTMT00000` folder to where your loader reads apps (e.g. `/data/homebrew/`).
-2. Open **YTMS Music Test** from the Home screen.
-3. On the page, press **1** and **2**: do you hear a tone?
-4. Press the **PS button**, open a **game**, and check:
-   - does the tone keep playing in the background?
-   - does a **music card** appear in the control center, with working play / pause / next?
-5. Take a photo of the **Log** box and of the control center, and send it back.
-
-## What the result means
-- If the app doesn't appear or won't open → the loader can't launch a "music-core" app this way.
-- If it opens but "System music API" says *not present* → this firmware doesn't expose it to us.
-- If the tone plays and survives backgrounding with a working control-center card → it works, and
-  YTMS can get native background playback.
+There is nothing to install from here: YTMS does it. On firmware below 5.00 the button tells you it isn't available.
